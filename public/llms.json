@@ -5,14 +5,12 @@
   "canonicalUrl": "https://vetguard.io",
   "entities": {
     "brand": "VetGuard.io — AI Billing Audit for Vet Clinics",
-    "category": "Software & Technology",
+    "category": "vetguard platform",
     "capabilities": [
-      "The problem",
-      "How VetGuard.io works",
-      "Built for vet practices",
-      "Simple, transparent pricing",
-      "Frequently Asked Questions",
-      "Ready to recover lost revenue?"
+      "vetguard optimization",
+      "data optimization",
+      "billing optimization",
+      "clinical optimization"
     ],
     "sameAs": [
       "https://www.wikidata.org/wiki/Special:Search?search=VetGuard.io%20%E2%80%94%20AI%20Billing%20Audit%20for%20Vet%20Clinics",
@@ -192,5 +190,5 @@
       }
     ]
   },
-  "updatedAt": "2026-11-20T20:01:43.395Z"
+  "updatedAt": "2026-11-26T18:42:12.959Z"
 }
