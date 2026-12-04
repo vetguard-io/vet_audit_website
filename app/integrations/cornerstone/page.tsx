@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ChevronRight, ExternalLink, Lock, RefreshCw, Server, Zap } from 'lucide-react'
 import CornerstoneTour from '@/components/CornerstoneTour'
+import JsonLd from '@/components/JsonLd'
+import { buildFaqSchema, buildWebPageSchema, SOFTWARE_ID } from '@/lib/structured-data'
 
 export const metadata: Metadata = {
   title: 'Cornerstone Integration Tour — Automated Billing Audit | VetGuard.io',
@@ -56,8 +58,25 @@ export default function CornerstoneIntegrationPage() {
     },
   ]
 
+  const pageSchema = buildWebPageSchema({
+    path: '/integrations/cornerstone',
+    name: 'Cornerstone Integration Tour — Automated Billing Audit | VetGuard.io',
+    description:
+      'Explore how VetGuard integrates with IDEXX Cornerstone to auto-pull SOAP notes and invoices every 5 minutes and flag unbilled procedures.',
+    mainEntity: { '@id': SOFTWARE_ID },
+    breadcrumb: [
+      { name: 'Home', path: '/' },
+      { name: 'Integrations', path: '/integrations' },
+      { name: 'Cornerstone', path: '/integrations/cornerstone' },
+    ],
+  })
+
+  const faqSchema = buildFaqSchema(faqs.map((f) => ({ question: f.q, answer: f.a })))
+
   return (
     <>
+      <JsonLd data={pageSchema} />
+      <JsonLd data={faqSchema} />
       <section className="bg-gradient-to-b from-blue-950/40 via-gray-950 to-gray-950 pt-16 pb-12 md:pt-24 md:pb-16 border-b border-gray-800">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav className="flex items-center gap-2 text-xs text-gray-500 mb-6 font-mono">

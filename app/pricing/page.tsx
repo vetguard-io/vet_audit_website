@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Check, ArrowRight } from 'lucide-react'
 import PricingPreview from '@/components/PricingPreview'
+import JsonLd from '@/components/JsonLd'
+import { buildFaqSchema, buildWebPageSchema, SOFTWARE_ID } from '@/lib/structured-data'
 
 export const metadata: Metadata = {
   title: 'Pricing — VetGuard.io',
@@ -34,26 +36,27 @@ const faqs = [
   },
 ]
 
-const pricingFaqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((faq) => ({
-    '@type': 'Question',
-    name: faq.q,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: faq.a,
-    },
-  })),
-}
+const pricingFaqSchema = buildFaqSchema(
+  faqs.map((faq) => ({ question: faq.q, answer: faq.a }))
+)
+
+const pricingPageSchema = buildWebPageSchema({
+  path: '/pricing',
+  name: 'Pricing — VetGuard.io',
+  description:
+    'Simple, transparent pricing for veterinary billing audits. Start with a free 2-week trial.',
+  mainEntity: { '@id': SOFTWARE_ID },
+  breadcrumb: [
+    { name: 'Home', path: '/' },
+    { name: 'Pricing', path: '/pricing' },
+  ],
+})
 
 export default function PricingPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingFaqSchema) }}
-      />
+      <JsonLd data={pricingPageSchema} />
+      <JsonLd data={pricingFaqSchema} />
       <section className="bg-gradient-to-b from-blue-950/40 to-gray-950 py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Pricing</h1>

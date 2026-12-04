@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
 import { blogPosts, getPostBySlug } from '@/lib/blog-posts'
 import MarkdownContent from '@/components/MarkdownContent'
+import JsonLd from '@/components/JsonLd'
+import { buildBlogPostingSchema, buildBreadcrumbSchema } from '@/lib/structured-data'
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -33,8 +35,28 @@ export default async function BlogPostPage({ params }: Props) {
 
   if (!post) notFound()
 
+  const textBody = post.body || post.content.join(' ')
+  const wordCount = textBody.trim().split(/\s+/).filter(Boolean).length
+
+  const articleSchema = buildBlogPostingSchema({
+    slug: post.slug,
+    title: post.title,
+    description: post.excerpt,
+    date: post.date,
+    category: post.category,
+    wordCount,
+  })
+
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Blog', path: '/blog' },
+    { name: post.title, path: `/blog/${post.slug}` },
+  ])
+
   return (
     <>
+      <JsonLd data={articleSchema} />
+      <JsonLd data={breadcrumbSchema} />
       <section className="bg-gradient-to-b from-blue-950/40 to-gray-950 py-16 md:py-24">
         <div className="max-w-3xl lg:max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link

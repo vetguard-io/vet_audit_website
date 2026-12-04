@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, ChevronRight, Zap } from 'lucide-react'
+import JsonLd from '@/components/JsonLd'
+import { buildWebPageSchema, SOFTWARE_ID } from '@/lib/structured-data'
 
 export const metadata: Metadata = {
   title: 'Integrations — ezyVet & Cornerstone | VetGuard.io',
@@ -26,9 +28,47 @@ const integrations = [
   },
 ]
 
+const integrationsPageSchema = buildWebPageSchema({
+  path: '/integrations',
+  type: 'CollectionPage',
+  name: 'Integrations — ezyVet & Cornerstone | VetGuard.io',
+  description:
+    'Choose your practice management system. VetGuard integrates with ezyVet and IDEXX Cornerstone to automatically audit SOAP notes against invoices.',
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'ezyVet Integration',
+        url: 'https://vetguard.io/integrations/ezyvet',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'IDEXX Cornerstone Integration',
+        url: 'https://vetguard.io/integrations/cornerstone',
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: 'Universal Manual Paste Workflow',
+        url: 'https://vetguard.io/integrations',
+      },
+    ],
+  },
+  breadcrumb: [
+    { name: 'Home', path: '/' },
+    { name: 'Integrations', path: '/integrations' },
+  ],
+})
+
 export default function IntegrationsPage() {
   return (
-    <section className="bg-gradient-to-b from-blue-950/40 via-gray-950 to-gray-950 pt-16 pb-20 md:pt-24 md:pb-28 min-h-[70vh]">
+    <>
+      <JsonLd data={integrationsPageSchema} />
+      <JsonLd data={{ '@context': 'https://schema.org', '@id': SOFTWARE_ID }} />
+      <section className="bg-gradient-to-b from-blue-950/40 via-gray-950 to-gray-950 pt-16 pb-20 md:pt-24 md:pb-28 min-h-[70vh]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav className="flex items-center gap-2 text-xs text-gray-500 mb-6 font-mono">
           <Link href="/" className="hover:text-gray-300 transition">
@@ -134,5 +174,6 @@ export default function IntegrationsPage() {
         </div>
       </div>
     </section>
+    </>
   )
 }

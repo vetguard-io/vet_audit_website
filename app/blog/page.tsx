@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { blogPosts } from '@/lib/blog-posts'
+import JsonLd from '@/components/JsonLd'
+import { buildWebPageSchema, EDITORIAL_TEAM_ID, ORGANIZATION_ID } from '@/lib/structured-data'
 
 export const metadata: Metadata = {
   title: 'Blog — VetGuard.io',
@@ -11,9 +13,35 @@ export const metadata: Metadata = {
   },
 }
 
+const blogPageSchema = buildWebPageSchema({
+  path: '/blog',
+  type: 'CollectionPage',
+  name: 'Blog — VetGuard.io',
+  description:
+    'Tips, guides, and insights on veterinary billing audits and revenue recovery.',
+  mainEntity: {
+    '@type': 'Blog',
+    name: 'VetGuard.io Blog',
+    url: 'https://vetguard.io/blog',
+    publisher: { '@id': ORGANIZATION_ID },
+    author: { '@id': EDITORIAL_TEAM_ID },
+    blogPost: blogPosts.map((post) => ({
+      '@type': 'BlogPosting',
+      headline: post.title,
+      url: `https://vetguard.io/blog/${post.slug}`,
+      description: post.excerpt,
+    })),
+  },
+  breadcrumb: [
+    { name: 'Home', path: '/' },
+    { name: 'Blog', path: '/blog' },
+  ],
+})
+
 export default function BlogPage() {
   return (
     <>
+      <JsonLd data={blogPageSchema} />
       <section className="bg-gradient-to-b from-blue-950/40 to-gray-950 py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Blog</h1>

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, Heart, Shield, Target, Users } from 'lucide-react'
+import JsonLd from '@/components/JsonLd'
+import { buildWebPageSchema, ORGANIZATION_ID } from '@/lib/structured-data'
 
 export const metadata: Metadata = {
   title: 'About — VetGuard.io',
@@ -51,9 +53,23 @@ const story = [
   },
 ]
 
+const aboutPageSchema = buildWebPageSchema({
+  path: '/about',
+  type: 'AboutPage',
+  name: 'About — VetGuard.io',
+  description:
+    'VetGuard.io helps veterinary clinics recover missed revenue with AI-powered billing audits.',
+  mainEntity: { '@id': ORGANIZATION_ID },
+  breadcrumb: [
+    { name: 'Home', path: '/' },
+    { name: 'About', path: '/about' },
+  ],
+})
+
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={aboutPageSchema} />
       <section className="relative overflow-hidden py-20 md:py-28">
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-blue-950/40 via-gray-950 to-gray-950" />
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

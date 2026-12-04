@@ -14,9 +14,20 @@ export default function HeroSection() {
             Find <span className="text-blue-600">$2–5K in missed charges</span> every month
           </h1>
           
-          <p className="text-lg md:text-xl text-gray-400 mb-8 leading-relaxed">
+          <p className="text-lg md:text-xl text-gray-400 mb-6 leading-relaxed">
             Vet clinics lose 10–15% of revenue from unbilled services. VetGuard.io reads your SOAP notes and automatically flags everything that wasn&apos;t charged.
           </p>
+
+          <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-gray-300 mb-8">
+            <li className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
+              <span>AI SOAP-to-invoice audit for ezyVet, Cornerstone &amp; manual paste</span>
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
+              <span>2-week free trial with $500 missed-charge guarantee</span>
+            </li>
+          </ul>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
             <Link

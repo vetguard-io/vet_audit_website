@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { Mail, MessageSquare, Clock, MapPin } from 'lucide-react'
 import ContactForm from '@/components/ContactForm'
+import JsonLd from '@/components/JsonLd'
+import { buildWebPageSchema, ORGANIZATION_ID } from '@/lib/structured-data'
 
 export const metadata: Metadata = {
   title: 'Contact — VetGuard.io',
@@ -37,9 +39,22 @@ const contactInfo = [
   },
 ]
 
+const contactPageSchema = buildWebPageSchema({
+  path: '/contact',
+  type: 'ContactPage',
+  name: 'Contact — VetGuard.io',
+  description: 'Schedule a demo or get in touch with the VetGuard.io team.',
+  mainEntity: { '@id': ORGANIZATION_ID },
+  breadcrumb: [
+    { name: 'Home', path: '/' },
+    { name: 'Contact', path: '/contact' },
+  ],
+})
+
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={contactPageSchema} />
       <section className="bg-gradient-to-b from-blue-950/40 to-gray-950 py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Contact us</h1>

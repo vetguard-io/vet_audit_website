@@ -12,6 +12,8 @@ import {
   Zap,
 } from 'lucide-react'
 import EzyVetTour from '@/components/EzyVetTour'
+import JsonLd from '@/components/JsonLd'
+import { buildFaqSchema, buildWebPageSchema, SOFTWARE_ID } from '@/lib/structured-data'
 
 export const metadata: Metadata = {
   title: 'ezyVet Integration Tour — Automated Billing Audit | VetGuard.io',
@@ -48,8 +50,25 @@ export default function EzyVetIntegrationPage() {
     },
   ]
 
+  const pageSchema = buildWebPageSchema({
+    path: '/integrations/ezyvet',
+    name: 'ezyVet Integration Tour — Automated Billing Audit | VetGuard.io',
+    description:
+      'Explore how VetGuard integrates with ezyVet to automatically audit consult SOAP notes against invoices in seconds. Recover missed charges with zero double-entry.',
+    mainEntity: { '@id': SOFTWARE_ID },
+    breadcrumb: [
+      { name: 'Home', path: '/' },
+      { name: 'Integrations', path: '/integrations' },
+      { name: 'ezyVet', path: '/integrations/ezyvet' },
+    ],
+  })
+
+  const faqSchema = buildFaqSchema(faqs.map((f) => ({ question: f.q, answer: f.a })))
+
   return (
     <>
+      <JsonLd data={pageSchema} />
+      <JsonLd data={faqSchema} />
       {/* Hero Header */}
       <section className="bg-gradient-to-b from-blue-950/40 via-gray-950 to-gray-950 pt-16 pb-12 md:pt-24 md:pb-16 border-b border-gray-800">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">

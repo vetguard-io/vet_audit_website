@@ -11,6 +11,210 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'common-vetguard-mistakes-to-avoid',
+    title: 'Common VetGuard Mistakes to Avoid: How Clinics Maximize Missed-Charge Recovery',
+    excerpt: 'Avoid the most common pitfalls when adopting AI billing audits—from auto-billing without staff review to ignoring confidence scores, PIMS templates, and root-cause fixes.',
+    category: 'Billing guides',
+    date: 'Dec 4, 2026',
+    readTime: '8 min read',
+    content: [],
+    body: `*How veterinary practices get the highest verified revenue recovery from automated SOAP-to-invoice auditing without adding friction for doctors or front-desk staff.*
+
+Adopting an automated billing audit layer like [VetGuard.io](https://www.vetguard.io/) gives veterinary practices visibility into charges that fall between clinical documentation and checkout. However, software alone does not guarantee clean recovery or smoother operations. Clinics that get the strongest return avoid a few predictable setup and workflow mistakes.
+
+## 1. Treating Flagged Discrepancies as Automatic Charges
+
+The biggest mistake a practice can make with AI billing audit software is assuming every flagged item should be billed automatically.
+
+A clinical SOAP note records medical context—not just completed, billable procedures. For example, a note might say:
+- *"Recommended CBC/Chem — owner declined today"*
+- *"Discussed dental prophylaxis at next visit"*
+- *"N/T performed as courtesy during wellness exam"*
+
+VetGuard is intentionally **non-destructive**: it never alters or adds charges to patient invoices without staff approval. Always follow the human-in-the-loop workflow: **AI flags → Staff verifies clinical context → Authorized team member bills if appropriate**.
+
+## 2. Ignoring Confidence Scoring During Daily Reviews
+
+VetGuard assigns **confidence scoring (high, medium, low)** to help teams prioritize review queues. Treating every alert with equal urgency slows down billing managers.
+
+- **Start with High-confidence flags:** These typically represent clear mismatches (e.g., an administered injection, radiograph view, or lab test documented as completed with no matching invoice line).
+- **Batch Medium and Low-confidence items:** Review these separately to spot ambiguous documentation phrasing or bundled services.
+
+## 3. Auditing Weeks After Checkout Instead of Before the Client Leaves
+
+Waiting until the end of the month to review missed charges turns a 60-second correction into an awkward follow-up phone call—or an uncollectible write-off.
+
+- On **ezyVet**, VetGuard audits consults via REST API and webhooks in seconds (with a 5-minute polling safety net), allowing teams to surface omissions while the patient is still in the clinic.
+- On **IDEXX Cornerstone**, VetGuard polls Cornerstone Hub every 5 minutes so discrepancies can be reviewed the same day before invoices are finalized.
+- Even on the **Manual Paste** workflow, running a quick check at midday or before end-of-day closeout dramatically increases collection rates compared to monthly batch audits.
+
+## 4. Measuring Raw Flag Counts Instead of Verified Dollars Recovered
+
+More alerts does not equal better software. If your clinic only tracks how many discrepancies were flagged, you cannot see whether the audit is generating real ROI or creating review noise.
+
+Track these metrics instead:
+- **Confirmed missed charges** vs. false positives or intentionally bundled/waived items
+- **Verified revenue recovered** (dollars actually added and collected)
+- **Staff review time** per flagged encounter (target: under 60 seconds per item)
+
+## 5. Fixing Individual Invoices Without Fixing PIMS Root Causes
+
+Recovering a missed injection fee or extra radiographic view recovers revenue once. Updating the PIMS template or staff workflow prevents the same gap from happening across the next 500 appointments.
+
+When VetGuard repeatedly flags the same omitted item—such as fluid therapy administration, cytology, or technician procedures—use those patterns to:
+1. Update PIMS treatment-to-charge triggers and bundles.
+2. Clarify handoff ownership between doctors, technicians, and CSRs.
+3. Refine clinical documentation templates so performed vs. declined services are unambiguous.
+
+## 6. Leaving PIMS Abbreviations Unstandardized or Ambiguous
+
+VetGuard's clinical NLP is trained specifically on veterinary abbreviations (such as \`SQ\`, \`SQF\`, \`CBC/Chem\`, \`N/T\`, \`IV\`, \`IM\`, \`SID/BID/TID\`). Still, if a doctor writes shorthand like *"rad?"* or *"bloods discussed"* without noting whether the service was completed or declined, any reviewer—human or AI—must spend extra time verifying what occurred.
+
+Encouraging a simple habit in SOAP plans (*"Declined: ..."* vs. *"Completed: ..."*) cuts staff verification time in half.
+
+## 7. Skipping the Baseline Comparison During the 2-Week Trial
+
+VetGuard includes a **2-week free trial** with full functionality and no credit card required (plus a money-back guarantee if you don't find at least $500 in missed charges). Clinics sometimes turn on the trial without designating who will spend 10 minutes a day reviewing the reconciliation workbench.
+
+Assign one lead technician, billing coordinator, or practice manager during week one to clear the queue daily and log verified dollars recovered. That gives your clinic clean data to compare against the $200/month Starter or $500/month Professional plan.
+
+## Summary Checklist for Clinics
+
+| Mistake to Avoid | Best Practice Instead |
+| :--- | :--- |
+| Auto-billing every flagged item | Keep staff verification before invoice edits |
+| Reviewing all confidence levels identically | Triage High-confidence flags first |
+| Auditing only at month-end | Review real-time (ezyVet) or every 5 min (Cornerstone) before checkout |
+| Tracking alert volume only | Track verified recovered revenue and accepted-flag rate |
+| Ignoring recurring omission patterns | Fix PIMS triggers and technician handoffs at the source |
+| Unassigned trial ownership | Assign one daily reviewer during the 2-week trial |
+`,
+  },
+  {
+    slug: 'vetguard-comparison-for-small-teams',
+    title: 'VetGuard Comparison for Small Teams: AI Billing Audits vs. Manual Reviews & PIMS Charge Capture',
+    excerpt: 'An honest comparison for 1–3 doctor veterinary clinics evaluating VetGuard.io Starter ($200/mo) against manual chart audits and native PIMS workflows.',
+    category: 'Billing guides',
+    date: 'Dec 4, 2026',
+    readTime: '9 min read',
+    content: [],
+    body: `*How 1–3 doctor practices and lean administrative teams can decide between manual chart checks, native PIMS charge capture, and automated AI billing audits.*
+
+Small veterinary practices rarely have a dedicated full-time billing department. Often, the practice owner, lead technician, or a single practice manager wears five hats at once—managing schedules, inventory, staff training, client callbacks, and billing accuracy.
+
+When evaluating [VetGuard.io](https://www.vetguard.io/), small teams ask a fair, practical question: **Is automated billing audit software actually worth $200/month for a 1–3 clinic or 1–3 doctor practice, or are our existing PIMS and occasional manual audits enough?**
+
+This guide compares your three main options side by side.
+
+## The Three Options for Small Veterinary Teams
+
+### 1. Native PIMS Charge Capture Only
+Modern PIMS platforms (like ezyVet and IDEXX Cornerstone) connect treatment sheets, diagnostics, and estimates to invoices at the point of care.
+- **Strength:** Prevents common omissions when staff follow the exact configured workflow.
+- **Limitation for small teams:** Busy doctors and technicians frequently document care in free-text SOAP notes during back-to-back appointments, bypassing triggers or forgetting add-on items (such as extra radiograph views, SQ fluids, nail trims, or injectable administration fees). Native PIMS reports show what *was* entered—not what was documented in clinical prose and left off the invoice.
+
+### 2. Periodic Manual Chart Audits
+A practice manager pulls 15–25 charts per week or month and manually compares SOAP notes against invoice line items.
+- **Strength:** Zero software cost and strong clinical context from an experienced manager.
+- **Limitation for small teams:** Reviewing charts manually takes 2–5 hours per week (100–260 hours per year) and still covers only 2–5% of total encounters. In a lean clinic, those 2–5 hours are usually the first thing dropped during a busy week.
+
+### 3. VetGuard.io Starter Plan (Built for 1–3 Clinics)
+VetGuard acts as a lightweight, non-destructive audit layer on top of your existing PIMS—no migration required.
+- **Pricing:** **$200/month** (Starter plan for 1–3 clinics, ~2,000 audits/month), following a **2-week free trial** ($0 upfront, no credit card required) backed by a **$500 missed-charge money-back guarantee**.
+- **Integration options:** Direct automated sync with **ezyVet** (real-time webhooks + 5-min safety net) and **IDEXX Cornerstone** (5-min Hub polling), or **Manual Paste** for any other PIMS.
+- **Workflow:** VetGuard reads 100% of SOAP notes, parses veterinary abbreviations, and flags potential missed charges with High/Medium/Low confidence scores so staff only spend ~60 seconds reviewing exceptions.
+
+## Side-by-Side Comparison for Small Veterinary Teams
+
+| Factor | Manual Chart Audits | Native PIMS Charge Capture | VetGuard.io Starter ($200/mo) |
+| :--- | :--- | :--- | :--- |
+| **Software cost** | $0 | Included in PIMS | $200/mo (2-week free trial) |
+| **Clinic fit** | Very low volume (1 part-time vet) | All clinics (baseline layer) | 1–3 clinics (~2,000 audits/mo) |
+| **Encounter coverage** | 2–5% sample-based | Point-of-care triggers only | Up to 100% of encounters |
+| **Free-text SOAP parsing** | Manual reading | Not compared against invoice | AI parses vet abbreviations & prose |
+| **Staff time required** | 2–5 hours / week | Low (setup & maintenance) | < 60 sec per flagged exception |
+| **PIMS requirement** | Any | PIMS-dependent | ezyVet, Cornerstone, or Manual Paste |
+| **Risk / Guarantee** | Hidden labor cost | Residual 3–10% leakage | $500 recovery money-back guarantee |
+
+## Simple ROI Math for a Small Practice
+
+Consider a small 2-doctor clinic running ~600 appointments per month (well within Starter's ~2,000 audits/month capacity):
+- Suppose VetGuard flags missed charges that staff verify at **$1,200/month** (well below the typical $2,000–$5,000/month range seen across clinics).
+- Subtract **$200/month** for VetGuard Starter.
+- Subtract ~2 hours/month of staff verification time (e.g., ~$70 at $35/hr).
+- **Net monthly gain:** ~**$930/month** (**$11,160/year**), without seeing a single extra appointment or raising prices.
+
+## When Small Teams Should NOT Buy Audit Software Yet
+
+Be honest with your clinic's volume and baseline:
+- **Skip paid software for now** if you are a solo practitioner with low daily volume, few add-on procedures, and an experienced team that already verifies every single invoice at checkout with near-zero discrepancies.
+- **Test VetGuard first** if you have 2+ doctors or technicians sharing handoffs, suspect residual missed charges in diagnostics/injections/nursing care, or lack the hours to manually audit charts every week.
+
+## How to Decide in 14 Days
+
+1. Start the **2-week free trial** (no credit card required).
+2. Connect ezyVet or Cornerstone (about 15 minutes) or test with Manual Paste.
+3. Have one staff member review High-confidence flags daily for 10 minutes.
+4. At day 14, compare **verified recovered dollars** against **$200/month**. If you don't find at least $500 in missed charges, the money-back guarantee protects your clinic.
+`,
+  },
+  {
+    slug: 'vetguard-technical-benchmark-pims-audit-architecture',
+    title: 'VetGuard.io Technical Benchmark & PIMS Audit Architecture (ezyVet & Cornerstone)',
+    excerpt: 'Measured integration latency, API call overhead, quota pacing, encryption standards, and reproducible audit methodology for veterinary PIMS workflows.',
+    category: 'Product',
+    date: 'Dec 4, 2026',
+    readTime: '7 min read',
+    content: [],
+    body: `*Measured integration telemetry, API quota architecture, security safeguards, and a reproducible evaluation protocol for veterinary engineering and operations teams.*
+
+Evaluating AI billing audit software requires looking beyond marketing claims into **system latency, PIMS API impact, non-destructive safety guarantees, and reproducible ROI measurement**. Below is the documented technical architecture and measured integration benchmark from VetGuard.io's production PIMS connectors.
+
+## Measured PIMS Integration Benchmark
+
+The metrics below come directly from VetGuard's live walkthrough benchmarks documented on our [ezyVet Integration Tour](/integrations/ezyvet) and [IDEXX Cornerstone Integration Tour](/integrations/cornerstone).
+
+| Benchmark Metric | ezyVet Integration | IDEXX Cornerstone Integration | Universal Manual Paste |
+| :--- | :--- | :--- | :--- |
+| **Transport / Sync Mechanism** | REST API + Real-Time Webhooks | Cornerstone Hub Polling | Browser Paste / Text Input |
+| **Measured Flagging Latency** | **13 seconds** (consult saved → flagged) | **≤ 5 minutes** (polling interval) | Immediate (on-demand) |
+| **Invoice Resolution Latency** | **6 seconds** (charge billed → flag cleared) | Next 5-minute sync cycle | On-demand |
+| **Fallback / Redundancy** | 5-minute overlapping polling safety net | 10-minute overlapping window + exponential backoff | Stateless |
+| **PIMS API Overhead** | **3–4 API calls per consult** | Per-visit isolated transactions | 0 API calls |
+| **Rate-Limit Protection** | Paced under **60 calls/min** clinic quota | Isolated resilient worker | N/A |
+| **Write Permissions Required** | Read-only on consults & invoices (optional native task push) | Read-only sync | None (Read-only) |
+| **Credential & Data Encryption** | Encrypted at rest and in transit | **AES-128** credential storage + encrypted transit | Encrypted at rest and in transit |
+| **Onboarding Time** | ~10–15 minutes + 30-day historical audit | ~15 minutes | 0 minutes (instant) |
+
+## Key Architectural Principles
+
+### 1. Dual-Mode Redundancy (Webhooks + Polling Safety Net)
+Webhook-only integrations miss records whenever a transient network timeout or webhook delivery delay occurs. In ezyVet, VetGuard pairs sub-15-second webhook event processing with a **5-minute overlapping polling daemon** so modified consults are never skipped. In Cornerstone, a **5-minute polling worker with a 10-minute overlap window** and per-visit transaction isolation guarantees that one malformed record never stalls the clinic's queue.
+
+### 2. Rate-Limit-Aware Quota Pacing
+Clinic PIMS APIs enforce strict rate limits (such as ezyVet's **60 calls/minute** per-clinic quota). Consuming that quota during peak checkouts would degrade front-desk workflows. VetGuard paces requests at **3–4 API calls per consult** with intelligent backoff, ensuring zero interference with clinical or checkout operations.
+
+### 3. Strictly Non-Destructive Reconciliation
+An LLM parsing unstructured SOAP notes must **never** autonomously append line items to a client's financial ledger. Clinical notes frequently contain negated, declined, or bundled procedures. VetGuard separates **detection** (flagging discrepancies with High/Medium/Low confidence scoring) from **authority** (clinic staff approving and posting legitimate charges in the PIMS).
+
+### 4. Data Retention & Privacy Guarantees
+- Clinical SOAP notes are encrypted in transit and at rest.
+- Clinic data is never sold or shared with third parties.
+- Data is deleted **30 days after cancellation** (see our [Security Policy](/security)).
+
+## How to Run a Reproducible 14-Day Benchmark in Your Clinic
+
+Technical and operations teams can independently benchmark VetGuard against any PIMS workflow using four measurable KPIs:
+
+1. **Accepted-Flag Rate:** \`Verified Billable Flags ÷ Total Flags Reviewed\`
+2. **False-Positive Rate:** \`Rejected / Non-Billable Flags ÷ Total Flags Reviewed\`
+3. **Recovery per Audited Encounter:** \`Verified Dollars Recovered ÷ Total Encounters Audited\`
+4. **Recovery per Staff Hour:** \`Verified Dollars Recovered ÷ Total Staff Review Hours\`
+
+By pairing these four metrics against the subscription cost ($200/mo Starter or $500/mo Professional) during the 2-week trial, any veterinary team can verify net economic return with objective clinic data.
+`,
+  },
+  {
     slug: 'veterinary-revenue-leakage-guide',
     title: 'Veterinary Revenue Leakage: The Complete Guide for Veterinary Practices',
     excerpt: 'Learn what veterinary revenue leakage is, what causes missed charges, how to identify billing gaps, and how veterinary practices can improve charge capture and recover legitimate revenue.',

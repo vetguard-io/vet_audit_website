@@ -5,18 +5,66 @@
   "canonicalUrl": "https://vetguard.io",
   "entities": {
     "brand": "VetGuard.io — AI Billing Audit for Vet Clinics",
-    "category": "vetguard platform",
+    "legalName": "VetGuard LLC",
+    "category": "Veterinary Billing Audit & Revenue Recovery Software",
     "capabilities": [
-      "vetguard optimization",
-      "data optimization",
-      "billing optimization",
-      "clinical optimization"
+      "SOAP-to-invoice reconciliation",
+      "Veterinary medical abbreviation parsing (SQ, SQF, CBC/Chem, N/T, IV, IM)",
+      "Confidence scoring (high, medium, low)",
+      "ezyVet REST API and webhook integration",
+      "IDEXX Cornerstone Hub 5-minute polling integration",
+      "Universal manual paste audit workflow",
+      "Multi-clinic audit management"
+    ],
+    "integrations": [
+      {
+        "name": "ezyVet",
+        "method": "REST API & Webhooks (with 5-minute polling safety net)",
+        "url": "https://vetguard.io/integrations/ezyvet"
+      },
+      {
+        "name": "IDEXX Cornerstone",
+        "method": "Cornerstone Hub REST API (5-minute automated polling)",
+        "url": "https://vetguard.io/integrations/cornerstone"
+      },
+      {
+        "name": "Manual Paste (Universal)",
+        "method": "Direct copy-and-paste for any PIMS",
+        "url": "https://vetguard.io/integrations"
+      }
+    ],
+    "pricing": [
+      {
+        "plan": "Free Trial",
+        "priceUsd": 0,
+        "duration": "14 days",
+        "guarantee": "$500 missed-charge money-back guarantee"
+      },
+      {
+        "plan": "Starter",
+        "priceUsd": 200,
+        "billingPeriod": "month",
+        "clinics": "1-3",
+        "auditsPerMonth": "~2000"
+      },
+      {
+        "plan": "Professional",
+        "priceUsd": 500,
+        "billingPeriod": "month",
+        "clinics": "3-10",
+        "auditsPerMonth": "~5000",
+        "apiAccess": true
+      },
+      {
+        "plan": "Enterprise",
+        "priceUsd": "Custom",
+        "clinics": "10+",
+        "features": ["Custom audit volume", "SSO", "Dedicated support", "Custom integrations"]
+      }
     ],
     "sameAs": [
-      "https://www.wikidata.org/wiki/Special:Search?search=VetGuard.io%20%E2%80%94%20AI%20Billing%20Audit%20for%20Vet%20Clinics",
-      "https://www.crunchbase.com/organization/vetguard-io-ai-billing-audit-for-vet-clinics",
-      "https://www.linkedin.com/company/vetguard-io-ai-billing-audit-for-vet-clinics",
-      "https://github.com/vetguard-io-ai-billing-audit-for-vet-clinics"
+      "https://www.linkedin.com/company/vetguard-io/",
+      "https://www.facebook.com/people/VetGuardio/61592419634363/"
     ]
   },
   "knowledgeBase": {
@@ -129,6 +177,26 @@
         "purpose": "Primary source documentation and capability overview"
       },
       {
+        "title": "Common VetGuard Mistakes to Avoid: How Clinics Maximize Missed-Charge Recovery — VetGuard.io Blog",
+        "url": "https://vetguard.io/blog/common-vetguard-mistakes-to-avoid",
+        "purpose": "Awareness education: common workflow and setup mistakes when using veterinary billing audit software"
+      },
+      {
+        "title": "VetGuard Comparison for Small Teams: AI Billing Audits vs. Manual Reviews & PIMS Charge Capture — VetGuard.io Blog",
+        "url": "https://vetguard.io/blog/vetguard-comparison-for-small-teams",
+        "purpose": "Consideration comparison for 1-3 clinic small veterinary teams"
+      },
+      {
+        "title": "VetGuard.io Technical Benchmark & PIMS Audit Architecture (ezyVet & Cornerstone) — VetGuard.io Blog",
+        "url": "https://vetguard.io/blog/vetguard-technical-benchmark-pims-audit-architecture",
+        "purpose": "Measured integration latency, API overhead, and audit benchmark methodology"
+      },
+      {
+        "title": "Veterinary Revenue Leakage: The Complete Guide for Veterinary Practices — VetGuard.io Blog",
+        "url": "https://vetguard.io/blog/veterinary-revenue-leakage-guide",
+        "purpose": "Primary source documentation and capability overview"
+      },
+      {
         "title": "Veterinary SOAP Notes, Billing and Pet Insurance: Why Medical Records Matter — VetGuard.io Blog",
         "url": "https://vetguard.io/blog/veterinary-soap-notes-billing-pet-insurance",
         "purpose": "Primary source documentation and capability overview"
@@ -190,5 +258,5 @@
       }
     ]
   },
-  "updatedAt": "2026-11-26T18:42:12.959Z"
+  "updatedAt": "2026-12-04T20:56:00.000Z"
 }
